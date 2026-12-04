@@ -1057,9 +1057,10 @@ private struct DetectedMediaRow: View {
             }
             if resolution == "Checking resolution…" { resolution = "Resolution unavailable" }
             guard thumbnail == nil, !Task.isCancelled else { return }
-            let duration = (try? await asset.load(.duration).seconds) ?? 0
-            let seconds = duration.isFinite && duration > 0 ? min(30, duration * 0.1) : 0
-            for time in [seconds, 0] {
+            let duration: Double = (try? await asset.load(.duration).seconds) ?? 0
+            let seconds: Double = duration.isFinite && duration > 0 ? min(30, duration * 0.1) : 0
+            let times: [Double] = [seconds, 0]
+            for time in times {
                 guard !Task.isCancelled else { return }
                 if let frame = try? await generator.image(at: CMTime(seconds: time, preferredTimescale: 600)) {
                     let image = UIImage(cgImage: frame.image)
