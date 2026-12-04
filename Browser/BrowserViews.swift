@@ -1073,10 +1073,9 @@ private struct DetectedMediaRow: View {
             // Decode a muted opening frame instead, without adding a visible player.
             if thumbnail == nil, source.hls, !Task.isCancelled {
                 let item = AVPlayerItem(asset: asset)
-                let attributes = CVPixelBuffer.Attributes(rawAttributes: [
+                let output = AVPlayerItemVideoOutput(pixelBufferAttributes: [
                     kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA
                 ])
-                let output = AVPlayerItemVideoOutput(pixelBufferAttributes: attributes)
                 item.add(output)
                 let player = AVPlayer(playerItem: item)
                 player.isMuted = true
